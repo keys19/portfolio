@@ -403,7 +403,7 @@ dialog.modal::backdrop{background:rgba(10,10,12,.62);backdrop-filter:blur(8px);-
 ::view-transition-new(root){z-index:2}
 
 @media (max-width:1000px){
-  .g-work,.g-research{--per:1.5}
+  .g-work,.g-audits,.g-research{--per:1.5}
   .g-play{--per:2.4}
   .shead,.cols{grid-template-columns:1fr}
   .shead p{justify-self:start}
@@ -421,7 +421,7 @@ dialog.modal::backdrop{background:rgba(10,10,12,.62);backdrop-filter:blur(8px);-
   .links.open li{animation:fadeUp .5s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms + 60ms)}
   .links.open a{font-size:20px;padding:14px 18px;border-radius:16px;color:var(--ink)}
   .links.open a[aria-current="true"]{background:var(--bg)}
-  .g-work,.g-research{--per:1.12}
+  .g-work,.g-audits,.g-research{--per:1.12}
   .g-play{--per:1.45}
   .car-count{display:none}
   .facts3{grid-template-columns:1fr}
@@ -491,6 +491,7 @@ dialog.modal::backdrop{background:rgba(10,10,12,.62);backdrop-filter:blur(8px);-
 .tile button:focus-visible{transform:none;box-shadow:none;outline-offset:6px;border-radius:calc(var(--r) - 4px)}
 .tile button:active{scale:.99}
 .tile .img{margin:0;border-radius:calc(var(--r) - 6px);background:var(--soft)}
+.tile .img:has(> img[src$="eand/cover.webp"]){background:transparent}
 .tile .img::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(20,20,30,.06);pointer-events:none;z-index:2}
 .tile .img.contain{border:0;background:#fff}
 .tile .img img.ld,.tile .img>svg{transition:transform 1.4s var(--ease),opacity .8s var(--ease),filter .8s var(--ease)}
@@ -585,12 +586,14 @@ dialog.modal::backdrop{background:rgba(10,10,12,.62);backdrop-filter:blur(8px);-
       <span class="cb-ind" id="cbInd" aria-hidden="true"></span>
       <button type="button" class="cb" data-show="all" aria-pressed="true">All work</button>
       <button type="button" class="cb" data-show="work" aria-pressed="false">Products in use</button>
+      <button type="button" class="cb" data-show="audits" aria-pressed="false">Accessibility audits</button>
       <button type="button" class="cb" data-show="research" aria-pressed="false">Research</button>
       <button type="button" class="cb" data-show="play" aria-pressed="false">Side &amp; fun projects</button>
     </div></div>
     <p class="sr-only" id="cbLive" aria-live="polite"></p>
     <div class="groups" id="groups">
     <div class="group" data-grp="work" role="region" aria-roledescription="carousel" aria-labelledby="gh-work"><div class="ghead"><div><h3 id="gh-work">Products in use</h3><p>Tools and websites people use every day.</p></div><div class="car-ctl" hidden><span class="car-count" aria-hidden="true"></span><button type="button" class="car-btn" data-dir="-1" aria-controls="track-work" aria-label="Previous Products in use projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="car-btn" data-dir="1" aria-controls="track-work" aria-label="Next Products in use projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><ul class="grid g-work" id="track-work" data-g="work"></ul></div>
+    <div class="group" id="audits" data-grp="audits" role="region" aria-roledescription="carousel" aria-labelledby="gh-audits"><div class="ghead"><div><h3 id="gh-audits">Accessibility audits</h3><p>Reviews of real websites, tested with screen readers, keyboard and zoom.</p></div><div class="car-ctl" hidden><span class="car-count" aria-hidden="true"></span><button type="button" class="car-btn" data-dir="-1" aria-controls="track-audits" aria-label="Previous Accessibility audits"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="car-btn" data-dir="1" aria-controls="track-audits" aria-label="Next Accessibility audits"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><ul class="grid g-audits" id="track-audits" data-g="audits"></ul></div>
     <div class="group" data-grp="research" role="region" aria-roledescription="carousel" aria-labelledby="gh-research"><div class="ghead"><div><h3 id="gh-research">Research</h3><p>Papers and studies on AI, wellbeing and language.</p></div><div class="car-ctl" hidden><span class="car-count" aria-hidden="true"></span><button type="button" class="car-btn" data-dir="-1" aria-controls="track-research" aria-label="Previous Research projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="car-btn" data-dir="1" aria-controls="track-research" aria-label="Next Research projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><ul class="grid g-research" id="track-research" data-g="research"></ul></div>
     <div class="group" data-grp="play" role="region" aria-roledescription="carousel" aria-labelledby="gh-play"><div class="ghead"><div><h3 id="gh-play">Side &amp; fun projects</h3><p>Installations, games and other things I made for fun.</p></div><div class="car-ctl" hidden><span class="car-count" aria-hidden="true"></span><button type="button" class="car-btn" data-dir="-1" aria-controls="track-play" aria-label="Previous Side &amp; fun projects projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="car-btn" data-dir="1" aria-controls="track-play" aria-label="Next Side &amp; fun projects projects"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div></div><ul class="grid g-play" id="track-play" data-g="play"></ul></div>
     </div>
@@ -730,6 +733,15 @@ work:[
   gallery:[{src:'assets/moodcheck.png',alt:'MoodCheck screen with the title Today is, the date June 28, and four mood buttons: Sad, Tired, Happy and Excellent, each with an emoji face and a small symbol.',cap:'The daily check-in screen',wide:1}],
   links:[]}
 ],
+audits:[
+ {id:'eand',title:'Accessibility review: etisalat UAE website',desc:'Screen reader, keyboard and zoom testing of eand.ae, with 9 findings and suggested fixes.',
+  kicker:'Audit, Independent case study',
+  lead:'I tested two key pages of the etisalat UAE website the way disabled customers use them: with a screen reader, with a keyboard only, and zoomed in. I found 9 issues. Most can be fixed with small changes to shared templates.',
+  facts:[['Role','Accessibility tester and author'],['Standard','WCAG 2.2 AA'],['Tools','VoiceOver (Safari and Chrome), keyboard, 200% zoom, Lighthouse'],['Result','9 findings, 4 rated high. Lighthouse score 66 out of 100']],
+  text:[['h','Top findings'],['p','Images and icons read out file names such as "hide-white" instead of useful descriptions. The homepage slideshow moves on its own with no pause button. A pop-up is not announced to screen reader users. Content gets cut off at 200% zoom.'],['h','What I suggested'],['p','A short plan of quick wins, next steps and longer term changes, with code examples for each fix. The biggest issue comes from shared templates, so one fix would improve the whole site.']],
+  gallery:[{src:'assets/case-studies/eand/cover.webp',alt:'The etisalat UAE homepage on a laptop. The VoiceOver caption panel reads: In hide-white, image, content is empty.',cap:'VoiceOver reads an icon\'s file name, "hide-white"',wide:1}],
+  links:[['Read the full case study','case-studies/eand-accessibility-review.html','self']]}
+],
 research:[
  {id:'hri',file:"HRI '26.pdf",title:'Informing Robot Wellbeing Coach Design through Longitudinal Analysis of Human–AI Dialogue',short:'Robot wellbeing coach design',venue:'HRI Companion \'26',status:'Published',tint:'var(--sage-50)',tink:'var(--sage-ink)',kicker:'Researched, SMART Lab, NYU Abu Dhabi',
   cover:'assets/hri-fig1.webp',
@@ -809,10 +821,10 @@ hri:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden
 grow:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style="padding:0;background:#1E5500"><circle cx="300" cy="20" r="64" fill="#2A6810"/><rect x="0" y="150" width="320" height="30" fill="#174300"/><rect x="40" y="130" width="50" height="20" fill="#3B7F18"/><rect x="90" y="110" width="50" height="40" fill="#4A9022"/><rect x="140" y="90" width="50" height="60" fill="#5AA12C"/><line x1="172" y1="90" x2="172" y2="54" stroke="#FFFAF1" stroke-width="3.5" stroke-linecap="round"/><path d="M172 54l28 9-28 9z" fill="#EACE00"/><rect x="34" y="32" width="74" height="44" rx="15" fill="#FFFAF1"/><path d="M50 76l-8 13 21-13z" fill="#FFFAF1"/><path d="M57 54l9 9 17-17" fill="none" stroke="#1E5500" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M226 150l6-28h44l6 28z" fill="#A30000"/><line x1="254" y1="122" x2="254" y2="80" stroke="#AEE08F" stroke-width="4" stroke-linecap="round"/><path d="M254 104c-19-2-27-15-25-26 15 0 25 9 25 26z" fill="#AEE08F"/><path d="M254 92c17-2 25-13 23-24-14 0-23 9-23 24z" fill="#AEE08F"/></svg>`,
 nabd:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style="padding:0;background:#EACE00"><circle cx="20" cy="20" r="60" fill="#F2DB3A"/><rect x="30" y="50" width="100" height="80" rx="16" fill="#FFFAF1"/><text x="80" y="101" text-anchor="middle" font-size="32" fill="#1A1A1A" font-family="'Geeza Pro','Noto Naskh Arabic',Arial,sans-serif">يوسف</text><rect x="190" y="50" width="100" height="80" rx="16" fill="#002C78"/><g font-family="Geist,system-ui,sans-serif" font-size="15" fill="#FFFAF1" text-anchor="middle"><text x="240" y="80">Yusuf</text><text x="240" y="100">Youssef</text><text x="240" y="120">Yusef</text></g><path d="M136 72c16-22 34-22 48 0" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round"/><path d="M178 62l7 10-12 1z" fill="#1A1A1A"/><path d="M184 110c-14 22-34 22-48 0" fill="none" stroke="#1A1A1A" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 6"/><circle cx="160" cy="146" r="14" fill="#A30000"/><text x="160" y="152" text-anchor="middle" font-size="17" font-weight="600" fill="#FFFAF1" font-family="Geist,system-ui,sans-serif">?</text></svg>`,
 stories:`<svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false" style="padding:0;background:#A30000"><circle cx="300" cy="170" r="70" fill="#B3160F"/><path d="M160 146c-30-12-60-12-90-4V64c30-8 60-8 90 4z" fill="#FFFAF1"/><path d="M160 146c30-12 60-12 90-4V64c-30-8-60-8-90 4z" fill="#F3E4C4"/><line x1="160" y1="68" x2="160" y2="146" stroke="#C9B48C" stroke-width="2"/><g fill="#1A1A1A" opacity=".55"><rect x="86" y="78" width="56" height="4" rx="2"/><rect x="86" y="90" width="48" height="4" rx="2"/><rect x="86" y="102" width="54" height="4" rx="2"/><rect x="86" y="114" width="40" height="4" rx="2"/></g><circle cx="205" cy="88" r="10" fill="#EACE00"/><rect x="195" y="100" width="20" height="26" rx="9" fill="#002C78"/><path d="M226 92c6-8 16-8 18 0" fill="none" stroke="#1E5500" stroke-width="3" stroke-linecap="round"/><path d="M60 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#EACE00"/><path d="M268 34l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" fill="#FFFAF1"/></svg>`};
-const META={portal:['Web platform','assets/cover-portal.webp'],k2e:['Website','assets/k2e-site-hero.webp'],igem:['Wiki','assets/igem-home.webp'],echo:['Product','assets/echo.webp'],moodcheck:['Web app','assets/cover-moodcheck.webp'],
+const META={eand:['Accessibility audit','assets/case-studies/eand/cover.webp'],portal:['Web platform','assets/cover-portal.webp'],k2e:['Website','assets/k2e-site-hero.webp'],igem:['Wiki','assets/igem-home.webp'],echo:['Product','assets/echo.webp'],moodcheck:['Web app','assets/cover-moodcheck.webp'],
   hri:["Paper, HRI '26",'assets/hri-fig1.webp',1],grow:['Paper','assets/grow-fig1.webp',1],nabd:['Research',null],stories:['Research',null],
   consent:['Installation','assets/consent.webp'],twister:['Game','assets/twister.webp'],crysterrical:['Installation','assets/crysterrical.webp'],plantwise:['Web app','assets/plantwise-logo.webp'],journo:['iOS app','assets/cover-journo.webp'],blog:['Blog',null]};
-const SHORT={crysterrical:'Cryst[ERR]ical',blog:'I loved modern tech until I saw its limits',hri:'Designing robot wellbeing coaches',grow:'GROW: an AI wellbeing coach',nabd:'What gets lost between scripts',stories:'Personalised social stories',portal:'Key2Enable Learning Portal',igem:'iGEM 2025 wiki: Revitalyze'};
+const SHORT={eand:'etisalat UAE website review',crysterrical:'Cryst[ERR]ical',blog:'I loved modern tech until I saw its limits',hri:'Designing robot wellbeing coaches',grow:'GROW: an AI wellbeing coach',nabd:'What gets lost between scripts',stories:'Personalised social stories',portal:'Key2Enable Learning Portal',igem:'iGEM 2025 wiki: Revitalyze'};
 
 (function(){
   const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -820,7 +832,7 @@ const SHORT={crysterrical:'Cryst[ERR]ical',blog:'I loved modern tech until I saw
   const root=document.documentElement;
   const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const all={},cat={};Object.entries(P).forEach(([c,l])=>l.forEach(p=>{all[p.id]=p;cat[p.id]=c}));
-  const order=[...P.work,...P.research,...P.play].map(p=>p.id);
+  const order=[...P.work,...P.audits,...P.research,...P.play].map(p=>p.id);
   const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // ---- sliding pill indicator (nav + filter bar)
@@ -830,7 +842,7 @@ const SHORT={crysterrical:'Cryst[ERR]ical',blog:'I loved modern tech until I saw
     if(!ind.classList.contains('ready'))requestAnimationFrame(()=>requestAnimationFrame(()=>ind.classList.add('ready')))}
 
   // ---- grid
-  ['work','research','play'].forEach(c=>{const g=document.querySelector(`[data-g="${c}"]`);const cols=c==='play'?4:2;
+  ['work','audits','research','play'].forEach(c=>{const g=document.querySelector(`[data-g="${c}"]`);const cols=c==='play'?4:2;
     g.innerHTML=P[c].map((p,i)=>{const id=p.id,m=META[id];
       const media=CARD[id]?CARD[id]:m[1]?`<img src="${m[1]}" alt="" loading="lazy" decoding="async"${m[3]?` style="object-position:${m[3]}"`:''}>`:SVG[p.svg].replace(/role="img" aria-label="[^"]*"/,'aria-hidden="true"').replace(/id="(ah2?)"/g,'id="$1g"').replace(/url\(#(ah2?)\)/g,'url(#$1g)');
       const sub=c==='research'?(p.facts.find(f=>f[0]==='Authors')||['',p.venue||''])[1]:(p.desc||'');
@@ -874,10 +886,10 @@ const SHORT={crysterrical:'Cryst[ERR]ical',blog:'I loved modern tech until I saw
   // ---- modal
   const modal=document.getElementById('modal'),mb=document.getElementById('m-body'),mk=document.getElementById('m-kicker'),msc=modal.querySelector('.m-scroll');
   const label=id=>SHORT[id]||all[id].title;
-  function render(id){const p=all[id];mk.textContent=({work:'Products in use',research:'Research',play:'Side & fun projects'})[cat[id]];
+  function render(id){const p=all[id];mk.textContent=({work:'Products in use',audits:'Accessibility audits',research:'Research',play:'Side & fun projects'})[cat[id]];
     let h=`<h2 id="m-title" tabindex="-1">${esc(p.title)}</h2><p class="m-lead">${esc(p.lead)}</p><dl class="m-facts">${p.facts.map(f=>`<div><dt>${esc(f[0])}</dt><dd>${esc(f[1])}</dd></div>`).join('')}</dl>`;
     if(p.text&&p.text.length)h+=`<div class="m-text">${p.text.map(t=>t[0]==='h'?`<h3>${esc(t[1])}</h3>`:`<p>${esc(t[1])}</p>`).join('')}</div>`;
-    if(p.links&&p.links.length)h+=`<div class="m-links">${p.links.map((l,i)=>`<a class="btn ${i?'ghost':''}" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} <span class="arr" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>`).join('')}</div>`;
+    if(p.links&&p.links.length)h+=`<div class="m-links">${p.links.map((l,i)=>l[2]==='self'?`<a class="btn ${i?'ghost':''}" href="${l[1]}">${esc(l[0])} <span class="arr" aria-hidden="true">→</span></a>`:`<a class="btn ${i?'ghost':''}" href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])} <span class="arr" aria-hidden="true">↗</span><span class="sr-only"> (opens in new tab)</span></a>`).join('')}</div>`;
     if(p.gallery&&p.gallery.length)h+=`<div class="m-gallery">${p.gallery.map(g=>`<figure class="${g.wide?'wide':''}"><div class="box">${g.yt?`<button type="button" class="yt" data-yt="${g.yt}" data-title="${esc(g.title||g.cap)}" aria-label="Play video: ${esc(g.title||g.cap)}"><img src="https://i.ytimg.com/vi/${g.yt}/hqdefault.jpg" alt="" loading="lazy"><span class="yt-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span></button>`:g.svg?SVG[g.svg]:g.video?`<video src="${g.video}" poster="${g.poster}" controls muted playsinline preload="metadata" aria-label="${esc(g.alt)}"></video>`:`<img src="${g.src}" alt="${esc(g.alt)}" loading="lazy" decoding="async">`}</div><figcaption>${esc(g.cap)}</figcaption></figure>`).join('')}</div>`;
     const k=order.indexOf(id),prev=order[(k-1+order.length)%order.length],next=order[(k+1)%order.length];
     h+=`<nav class="m-nav" aria-label="More projects"><button type="button" data-goto="${prev}"><small><span class="a" aria-hidden="true">←</span> Previous</small><b>${esc(label(prev))}</b></button><button type="button" data-goto="${next}"><small>Next <span class="a" aria-hidden="true">→</span></small><b>${esc(label(next))}</b></button></nav>`;

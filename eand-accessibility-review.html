@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<title>Accessibility review of the etisalat UAE website, Keya Shah</title>
+<meta name="description" content="An accessibility review of the etisalat UAE website (eand.ae) by Keya Shah. Tested with VoiceOver, keyboard only, 200% zoom and Lighthouse against WCAG 2.2 AA. 9 findings with suggested fixes.">
+<meta name="author" content="Keya Shah">
+<link rel="canonical" href="https://keys19.github.io/portfolio/case-studies/eand-accessibility-review.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Accessibility review of the etisalat UAE website">
+<meta property="og:description" content="9 findings from screen reader, keyboard and zoom testing, with suggested fixes.">
+<meta property="og:url" content="https://keys19.github.io/portfolio/case-studies/eand-accessibility-review.html">
+<meta property="og:image" content="https://keys19.github.io/portfolio/assets/case-studies/eand/cover.webp">
+<meta property="og:image:alt" content="The etisalat UAE homepage on a laptop, with the VoiceOver caption panel reading: In hide-white, image, content is empty.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brick:#A30000; --gold:#EACE00; --green:#1E5500; --cobalt:#002C78;
+  --bg:#FFFFFF; --ink:#1A1A1A; --muted:#5B5B60; --line:#E6E6E3; --soft:#F4F4F2; --rose:#F6E6E4;
+  --dark:#18181A; --dark-text:#FFFAF1; --dark-dim:#A9A59E;
+  --sev-high:#A30000; --sev-med:#7A6000; --sev-low:#002C78;
+  --code-bg:#18181A; --code-ink:#F5F0E6;
+  --r-sm:16px; --r:26px; --r-lg:36px;
+  --focus:#002C78; --accent:var(--cobalt); --card:#FFFFFF; --cream:#EACE00; --dark-card:#222225;
+  --soft-shadow:0 0 0 1px rgba(20,20,30,.06),0 18px 40px -22px rgba(20,20,30,.22);
+  --lift-shadow:0 2px 6px rgba(20,20,30,.05),0 40px 80px -36px rgba(20,20,30,.4);
+  --spring:cubic-bezier(.34,1.56,.64,1); --ease-io:cubic-bezier(.65,0,.35,1);
+  --font:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(20px,4vw,56px);
+}
+html{color-scheme:light}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#141416; --ink:#F5F0E6; --muted:#B3AEA5; --line:#303036; --soft:#222226; --rose:#2A1F1F;
+  --dark:#232327; --sev-high:#FF8A80; --sev-med:#F5D800; --sev-low:#9DB8FF;
+  --code-bg:#0E0E10; --focus:#F5D800; --accent:var(--gold); --card:#1F1F23; --dark-card:#2A2A2E; --dark-text:#F5F0E6;
+  --soft-shadow:0 1px 2px rgba(0,0,0,.35),0 18px 40px -22px rgba(0,0,0,.8);
+  --lift-shadow:0 2px 6px rgba(0,0,0,.35),0 40px 80px -36px rgba(0,0,0,.95);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:110px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.7;letter-spacing:-.006em;-webkit-font-smoothing:antialiased;transition:background .4s var(--ease),color .4s var(--ease)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,h4{margin:0;font-weight:500;text-wrap:balance}
+p,li{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+::selection{background:var(--gold);color:#111}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.skip{position:fixed;left:16px;top:-60px;z-index:30;background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:500;transition:top .3s var(--ease)}
+.skip:focus{top:16px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+
+
+/* Hero */
+.hero{padding:clamp(130px,14vw,180px) 0 0}
+.back{display:inline-flex;align-items:center;gap:10px;margin:0 0 24px;font-size:16px;font-weight:500;color:var(--muted);text-decoration:none;transition:color .3s}
+.back .t{background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;padding-bottom:2px;transition:background-size .45s var(--ease)}
+.back .a{transition:transform .45s var(--ease)}
+.back:hover{color:var(--ink)}
+.back:hover .t{background-size:100% 1.5px}
+.back:hover .a{transform:translateX(-4px)}
+.crumbs{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px;padding:0;font-size:16px;color:var(--muted)}
+.crumbs li+li::before{content:"/";margin-right:6px;color:var(--line)}
+.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink);text-decoration:underline}
+.more{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.fine{font-size:15px;color:var(--muted)}
+.hero h1{font-size:clamp(44px,7.2vw,104px);line-height:.98;letter-spacing:-.045em;max-width:12ch}
+.hero-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end;margin-top:clamp(28px,4vw,48px)}
+.hero .lead{font-size:clamp(19px,1.9vw,23px);line-height:1.55;color:var(--muted);margin:0;max-width:34em}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px;margin:0}
+.facts div{border-top:1.5px solid var(--ink);padding-top:10px}
+.facts dt{font-size:14.5px;color:var(--muted)}
+.facts dd{margin:2px 0 0;font-size:17px;font-weight:500;line-height:1.4}
+@media (max-width:860px){.hero-row{grid-template-columns:1fr}}
+.cover{margin:clamp(40px,6vw,72px) 0 0}
+.cover img{width:100%;border-radius:0;box-shadow:none}
+
+/* Dark band: what a screen reader hears */
+.band{margin-top:clamp(64px,9vw,120px);background:var(--dark);color:var(--dark-text);border-radius:var(--r-lg);padding:clamp(48px,7vw,104px) clamp(24px,6vw,96px)}
+.band :focus-visible{outline-color:var(--gold)}
+.band .hears{font-size:16px;color:var(--dark-dim);margin:0 0 18px}
+.band blockquote{margin:0}
+.band blockquote p{margin:0;font-size:clamp(34px,5.6vw,80px);line-height:1.02;letter-spacing:-.04em;font-weight:500;max-width:14ch}
+.band blockquote span{color:var(--gold)}
+.band .hears-note{margin:24px 0 0;color:var(--dark-dim);font-size:17px;max-width:40em}
+.band-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:clamp(48px,6vw,80px);padding-top:32px;border-top:1px solid rgba(255,250,241,.18)}
+.band-grid h3{font-size:21px;letter-spacing:-.02em;line-height:1.25;margin:0 0 10px}
+.band-grid p{margin:0;color:var(--dark-dim);font-size:16.5px;line-height:1.6}
+.band-grid .sev{color:var(--dark-text);font-size:14.5px;margin-bottom:12px}
+.band-grid .sev::before{background:#FF6B5E}
+@media (max-width:860px){.band-grid{grid-template-columns:1fr}}
+
+/* Article layout with side contents */
+.layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:clamp(40px,6vw,96px);margin-top:clamp(64px,8vw,112px)}
+.side{position:sticky;top:110px;align-self:start}
+.side h2{font-size:15px;color:var(--muted);font-weight:500;margin:0 0 12px}
+.side ol{list-style:none;margin:0;padding:0;border-left:1.5px solid var(--line)}
+.side a{display:block;padding:7px 0 7px 16px;margin-left:-1.5px;border-left:1.5px solid transparent;font-size:15.5px;line-height:1.35;color:var(--muted);text-decoration:none;transition:color .2s,border-color .2s}
+.side a:hover{color:var(--ink)}
+.side a[aria-current]{color:var(--ink);border-left-color:var(--ink);font-weight:500}
+@media (max-width:1000px){.layout{grid-template-columns:1fr}.side{position:static}.side ol{columns:2;column-gap:24px}.side li{break-inside:avoid}}
+@media (max-width:520px){.side ol{columns:1}}
+
+article{max-width:760px;min-width:0}
+article > section{padding-bottom:clamp(56px,7vw,96px)}
+article > section + section{padding-top:clamp(40px,5vw,64px);border-top:1.5px solid var(--line)}
+article h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.035em;margin:0 0 22px}
+article h3{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.025em;margin:0 0 16px}
+article h4{font-size:17px;font-weight:600;letter-spacing:-.005em;margin:26px 0 8px}
+article p{margin:0 0 16px}
+article ul,article ol{margin:0 0 18px;padding-left:22px}
+article li{margin:0 0 8px}
+article li::marker{color:var(--muted)}
+.intro{font-size:20px;line-height:1.6}
+
+/* Tables */
+.table-wrap{overflow-x:auto;margin:8px 0 26px}
+table{width:100%;border-collapse:collapse;font-size:16.5px}
+caption{text-align:left;font-size:15px;color:var(--muted);padding:0 0 10px}
+th,td{text-align:left;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:14.5px;font-weight:500;color:var(--muted);border-bottom:1.5px solid var(--ink)}
+tbody th{font-weight:500;width:34%}
+td:last-child,th:last-child{padding-right:0}
+td a{text-decoration:none;font-weight:500}
+td a:hover{text-decoration:underline}
+
+/* Severity */
+.sev{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-weight:500}
+.sev::before{content:"";width:9px;height:9px;border-radius:50%;flex:none;background:currentColor}
+.sev.high{color:var(--sev-high)}
+.sev.medium{color:var(--sev-med)}
+.sev.low{color:var(--sev-low)}
+.scale{list-style:none;padding:0!important}
+.scale li{display:grid;grid-template-columns:110px 1fr;gap:12px}
+
+/* Findings */
+.finding{padding-top:36px;margin-top:40px;border-top:1px solid var(--line)}
+.tag{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;font-size:15.5px;color:var(--muted);margin:0 0 12px}
+.tag b{color:var(--ink);font-weight:500}
+.finding h3{font-size:clamp(26px,3vw,34px)}
+
+pre{background:var(--code-bg);color:var(--code-ink);border-radius:var(--r-sm);padding:20px 22px;overflow-x:auto;font-family:var(--mono);font-size:14.5px;line-height:1.65;margin:4px 0 24px}
+code{font-family:var(--mono);font-size:.88em}
+p code,li code{background:var(--soft);padding:2px 6px;border-radius:6px}
+
+figure{margin:28px 0 32px}
+figure img{width:100%;border-radius:20px;box-shadow:0 0 0 1px var(--line),0 24px 48px -32px rgba(20,20,30,.35)}
+figcaption{font-size:15px;color:var(--muted);margin-top:12px;line-height:1.5}
+figure.tall img{max-width:380px}
+
+.note{background:var(--soft);border-radius:var(--r-sm);padding:18px 22px;font-size:16.5px;margin:22px 0 0}
+
+/* Plan */
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin:12px 0 28px}
+.phase{border-top:3px solid var(--ink);padding-top:16px}
+.phase:nth-child(1){border-color:var(--sev-high)}
+.phase:nth-child(2){border-color:var(--gold)}
+.phase:nth-child(3){border-color:var(--sev-low)}
+.phase h3{font-size:21px;margin:0 0 2px}
+.phase .when{font-size:15px;color:var(--muted);margin:0 0 12px}
+.phase ol{font-size:16px;padding-left:18px}
+@media (max-width:760px){.phases{grid-template-columns:1fr}}
+
+/* ===== Shared with the homepage: nav, buttons, contact ===== */
+.progress{position:fixed;inset:0 0 auto;height:3px;z-index:70;pointer-events:none}
+.progress i{display:block;height:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--p,0))}
+
+/* ===== Floating nav ===== */
+.nav{position:fixed;left:50%;top:18px;z-index:60;transform:translate(-50%,0);width:min(1000px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 8px 8px 26px;background:var(--card);border-radius:999px;box-shadow:var(--soft-shadow);transition:transform .6s var(--ease),background .4s,box-shadow .4s;animation:navIn 1s var(--ease) .15s backwards}
+@supports (backdrop-filter:blur(1px)){
+  .nav.scrolled{background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6)}
+}
+.nav.hide{transform:translate(-50%,calc(-100% - 30px))}
+@keyframes navIn{from{opacity:0;transform:translate(-50%,-24px)}to{opacity:1;transform:translate(-50%,0)}}
+.logo{font-weight:600;font-size:25px;line-height:1;letter-spacing:-.05em;text-decoration:none;display:flex;align-items:baseline;gap:1px}
+.logo i{font-style:normal;color:var(--brick);display:inline-block;transition:transform .6s var(--spring)}
+.logo:hover i{transform:translateY(-6px) scale(1.25)}
+[data-theme="dark"] .logo i{color:#E0534F}
+.nav nav{position:relative}
+.links{display:flex;gap:2px;list-style:none;margin:0;padding:0}
+.links a{position:relative;z-index:1;display:block;padding:9px 15px;font-size:15.5px;font-weight:500;text-decoration:none;border-radius:999px;color:var(--muted);transition:color .3s}
+.links a:hover,.links a[aria-current="true"]{color:var(--ink)}
+.ind{position:absolute;left:0;top:0;height:0;width:0;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);opacity:0;pointer-events:none;z-index:0}
+.ind.ready{transition:transform .55s var(--ease),width .55s var(--ease),height .55s var(--ease),opacity .3s}
+.nav-r{display:flex;align-items:center;gap:8px}
+.theme{width:44px;height:44px;border-radius:50%;border:0;background:none;cursor:pointer;display:grid;place-items:center;transition:background .3s,transform .3s var(--ease)}
+@media (hover:hover){.theme:hover{background:var(--bg)}}
+.theme:active{transform:scale(.9)}
+.theme svg{grid-area:1/1;transition:opacity .35s var(--ease),rotate .6s var(--spring),scale .6s var(--spring)}
+.theme .sun{opacity:0;rotate:-90deg;scale:.4}
+[data-theme="dark"] .theme .moon{opacity:0;rotate:90deg;scale:.4}
+[data-theme="dark"] .theme .sun{opacity:1;rotate:0deg;scale:1}
+
+/* Buttons: fill wipes up from below */
+.btn{--fill:var(--accent);--fill-ink:#fff;position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 24px;border-radius:999px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-size:16px;font-weight:500;letter-spacing:-.01em;text-decoration:none;cursor:pointer;transition:color .4s var(--ease),border-color .4s var(--ease),scale .2s var(--ease),translate .6s var(--ease)}
+.btn::before{content:"";position:absolute;inset:-1px;z-index:-1;background:var(--fill);border-radius:inherit;transform:translateY(102%);transition:transform .5s var(--ease)}
+@media (hover:hover){.btn:hover{color:var(--fill-ink);border-color:var(--fill)}}
+@media (hover:hover){.btn:hover::before{transform:none}}
+.btn:active{scale:.97}
+.btn .arr{display:inline-block;transition:transform .45s var(--ease)}
+@media (hover:hover){.btn:hover .arr{transform:translate(2px,-2px)}}
+.btn.ghost{background:transparent;color:var(--ink);--fill:var(--ink);--fill-ink:var(--bg)}
+@media (hover:hover){.btn.ghost:hover{color:var(--fill-ink);border-color:var(--ink)}}
+[data-theme="dark"] .btn{--fill-ink:#111}
+.menu-btn{display:none;align-items:center;gap:10px;height:44px;padding:0 16px 0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--card);font-size:16px;font-weight:500;cursor:pointer;transition:border-color .3s,scale .2s var(--ease)}
+.menu-btn:active{scale:.96}
+.menu-btn[aria-expanded="true"]{border-color:var(--ink)}
+.mb-ic{position:relative;width:16px;height:10px}
+.mb-ic i{position:absolute;left:0;right:0;height:1.8px;border-radius:2px;background:currentColor;transition:transform .45s var(--ease),top .45s var(--ease)}
+.mb-ic i:first-child{top:0}.mb-ic i:last-child{top:8px}
+[aria-expanded="true"] .mb-ic i:first-child{top:4px;transform:rotate(45deg)}
+[aria-expanded="true"] .mb-ic i:last-child{top:4px;transform:rotate(-45deg)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-8px) scale(.97)}to{opacity:1;transform:none}}
+.dark{position:relative;border-radius:0 0 var(--r-lg) var(--r-lg);background:var(--dark);color:var(--dark-text);padding:clamp(120px,14vw,200px) 0 clamp(80px,10vw,140px);margin-top:-1px;transition:background .5s var(--ease)}
+.dark{--k:0}
+.dark::before{content:"";position:absolute;left:calc(-10% + var(--k) * 10%);right:calc(-10% + var(--k) * 10%);top:calc(-90px - (1 - var(--k)) * 70px);height:calc(180px + (1 - var(--k)) * 140px);background:inherit;border-radius:50% 50% 0 0 / calc(100% - var(--k) * 70%) calc(100% - var(--k) * 70%) 0 0}
+#about{transform:translateY(calc((1 - var(--k)) * 60px));transition:none}
+.dark>*{position:relative;z-index:1}
+.contact h2{font-size:clamp(48px,9vw,156px);font-weight:500;letter-spacing:-.06em;line-height:.95;margin-top:16px}
+.contact h2 em{font-style:normal;color:var(--cream)}
+.ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 2px no-repeat;transition:color .35s var(--ease)}
+.ul:hover{animation:ulDraw .8s var(--ease-io)}
+@keyframes ulDraw{0%{background-size:100% 2px;background-position:100% 100%}45%{background-size:0 2px;background-position:100% 100%}55%{background-size:0 2px;background-position:0 100%}100%{background-size:100% 2px;background-position:0 100%}}
+.copy{position:relative;margin-left:12px;width:44px;height:44px;display:inline-grid;place-items:center;border:1.5px solid #4A4E56;background:none;color:var(--dark-text);border-radius:50%;cursor:pointer;vertical-align:middle;transition:border-color .25s,color .25s,scale .2s var(--ease)}
+.copy:hover{border-color:var(--gold);color:var(--gold)}
+.copy:active{scale:.9}
+.copy svg{grid-area:1/1;transition:opacity .25s,scale .45s var(--spring)}
+.copy .ok{opacity:0;scale:.3}
+.copy.done{border-color:var(--gold);color:var(--gold)}
+.copy.done .cp{opacity:0;scale:.3}
+.copy.done .ok{opacity:1;scale:1}
+.contact{padding-bottom:28px;border-radius:0}
+.contact h2{font-size:clamp(40px,6.4vw,104px)}
+.contact-row{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:clamp(28px,3.6vw,48px)}
+.mail{font-size:clamp(20px,2.4vw,30px);letter-spacing:-.02em;color:var(--dark-text);padding-bottom:3px;background-size:100% 1px}
+.mail:hover{color:var(--cream)}
+.icons{display:flex;gap:10px;flex-wrap:wrap}
+.ib,.copy{width:48px;height:48px;margin:0;display:inline-grid;place-items:center;border:1.5px solid #4A4E56;border-radius:50%;background:none;color:var(--dark-text);text-decoration:none;cursor:pointer;transition:background .3s,border-color .3s,color .3s,transform .4s var(--ease),scale .2s var(--ease)}
+@media (hover:hover){.ib:hover,.copy:hover{background:var(--cream);border-color:var(--cream);color:#141414;transform:translateY(-3px)}}
+.ib:active,.copy:active{scale:.92}
+.ib svg{width:20px;height:20px}
+.copy.done{background:var(--cream);border-color:var(--cream);color:#141414}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:10px 24px;flex-wrap:wrap;margin-top:clamp(48px,6vw,80px);padding-top:20px;border-top:1px solid #2E3136;font-size:14px;color:var(--dark-dim)}
+.foot a{text-decoration:none;transition:color .3s}
+.foot a:hover{color:var(--cream)}
+.mail-wrap{display:inline-flex;align-items:center;gap:14px;flex-wrap:wrap}
+[data-theme="dark"] .nav{box-shadow:0 0 0 1px var(--line),var(--soft-shadow)}
+.ind{background:var(--soft);box-shadow:none}
+@media (hover:hover){.theme:hover{background:var(--soft)}}
+.dark{--k:.55}
+@media (max-width:760px){
+  .links{display:none}.ind{display:none}.menu-btn{display:inline-flex}.nav{padding-left:20px}.nav .btn.cta{display:none}.nav nav{position:static}
+  .nav.menu-open{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none;transform:translate(-50%,0)}
+  .links.open{display:flex;flex-direction:column;gap:2px;position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--card);border-radius:24px;padding:8px;box-shadow:var(--lift-shadow);max-height:calc(100dvh - 110px);overflow-y:auto;transform-origin:50% 0;animation:drop .45s var(--ease) both}
+  .links.open li{animation:fadeUp .5s var(--ease) both;animation-delay:calc(var(--i,0) * 40ms + 60ms)}
+  .links.open a{font-size:20px;padding:14px 18px;border-radius:16px;color:var(--ink)}
+  .links.open a[aria-current="true"]{background:var(--soft)}
+  .dark::before{top:-40px;height:80px}
+}
+.dark.contact{padding-top:clamp(40px,5vw,72px)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="progress" aria-hidden="true"><i id="prog"></i></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="../index.html" aria-label="Keya Shah, home">keya<i aria-hidden="true">.</i></a>
+  <nav aria-label="Main">
+    <ul class="links" id="links">
+      <li><a href="../index.html#top">Home</a></li>
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../index.html#work" aria-current="true">Work</a></li>
+      <li><a href="../index.html#skills">Skills</a></li>
+      <li><a href="../index.html#experience">Experience</a></li>
+    </ul>
+    <span class="ind" id="navInd" aria-hidden="true"></span>
+  </nav>
+  <div class="nav-r">
+    <button class="theme" id="theme" type="button" aria-pressed="false" aria-label="Dark mode" title="Dark mode"><svg class="moon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="sun" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g></svg></button>
+    <a class="btn cta" href="#contact">Contact</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="links"><span class="mb-ic" aria-hidden="true"><i></i><i></i></span><span class="mb-t">Menu</span></button>
+  </div>
+</header>
+
+<div class="wrap">
+  <header class="hero">
+    <a class="back" href="../index.html#audits"><span class="a" aria-hidden="true">←</span><span class="t">Accessibility audits</span></a>
+    <h1>Reviewing the etisalat UAE website</h1>
+    <div class="hero-row">
+      <p class="lead">I tested two key pages of eand.ae the way disabled customers use them: with a screen reader, with a keyboard only, and zoomed in. I found 9 issues. Most can be fixed with small changes to shared templates.</p>
+      <dl class="facts">
+        <div><dt>Role</dt><dd>Tester and author</dd></div>
+        <div><dt>Standard</dt><dd>WCAG 2.2 AA</dd></div>
+        <div><dt>Tools</dt><dd>VoiceOver, keyboard, zoom, Lighthouse</dd></div>
+        <div><dt>Result</dt><dd>9 findings, 4 high</dd></div>
+      </dl>
+    </div>
+    <figure class="cover">
+      <img src="../assets/case-studies/eand/cover.webp" width="1600" height="1000" alt="The etisalat UAE homepage on a laptop. In the corner, the VoiceOver caption panel reads: In hide-white, image, content is empty.">
+    </figure>
+  </header>
+</div>
+
+<main id="main" tabindex="-1">
+<div class="wrap">
+
+  <section class="band" aria-labelledby="h-hears">
+    <h2 class="sr-only" id="h-hears">What a screen reader user hears</h2>
+    <p class="hears">What VoiceOver says next to the Accessibility link</p>
+    <blockquote><p>"In <span>hide-white</span>, image, content is empty."</p></blockquote>
+    <p class="hears-note">That is a file name, not a description. It is the clearest example of the most common issue on the site, and it sits right next to the link meant for disabled customers.</p>
+    <div class="band-grid">
+      <div>
+        <span class="sev">High</span>
+        <h3>Images read out file names</h3>
+        <p>Screen reader users hear names like "smile-dualtone_tcm313-316371". One template fix would solve it site wide.</p>
+      </div>
+      <div>
+        <span class="sev">High</span>
+        <h3>The slideshow cannot be paused</h3>
+        <p>The homepage banner keeps moving while people are still reading it, with no way to stop it.</p>
+      </div>
+      <div>
+        <span class="sev">High</span>
+        <h3>Content is lost at 200% zoom</h3>
+        <p>People with low vision who enlarge the page lose part of the device section.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <nav class="side" aria-labelledby="toc-h">
+      <h2 id="toc-h">On this page</h2>
+      <ol>
+        <li><a href="#approach">Scope and approach</a></li>
+        <li><a href="#works-well">What works well</a></li>
+        <li><a href="#findings">Findings</a></li>
+        <li><a href="#automated">Automated check</a></li>
+        <li><a href="#settings">Settings panel</a></li>
+        <li><a href="#plan">Suggested plan</a></li>
+        <li><a href="#reflection">What I learned</a></li>
+      </ol>
+    </nav>
+
+    <article>
+
+<section id="approach" aria-labelledby="h-approach">
+  <h2 id="h-approach">Scope and approach</h2>
+  <p class="intro">I tested the site with the same tools disabled customers use every day, then ran an automated check to catch anything I missed.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>What I tested and how</caption>
+      <tbody>
+        <tr><th scope="row">Pages</th><td>Homepage, eSIM page, Mobile Plans menu, accessibility settings panel</td></tr>
+        <tr><th scope="row">Standard</th><td>WCAG 2.2, level AA, the international standard for web accessibility</td></tr>
+        <tr><th scope="row">Screen reader</th><td>VoiceOver on macOS, in both Safari and Chrome</td></tr>
+        <tr><th scope="row">Other checks</th><td>Keyboard only, browser zoom at 200%, Google Lighthouse</td></tr>
+        <tr><th scope="row">Date</th><td>December 2026</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <h3 style="font-size:20px;margin-top:28px">How I rated each issue</h3>
+  <ul class="scale">
+    <li><span class="sev high">High</span><span>Stops someone from getting information or finishing a task.</span></li>
+    <li><span class="sev medium">Medium</span><span>Makes a task slower, confusing or tiring.</span></li>
+    <li><span class="sev low">Low</span><span>A small annoyance that is still worth fixing.</span></li>
+  </ul>
+  <p class="note">This was a short review by one tester, on a desktop computer. I did not test forms, the Arabic version of the site, or mobile screen readers. Testing with disabled customers would add a lot to these results.</p>
+</section>
+
+<section id="works-well" aria-labelledby="h-works">
+  <h2 id="h-works">What works well</h2>
+  <p class="intro">Good reviews point out strengths as well as problems. These parts of the site already work well.</p>
+  <ul>
+    <li><b>The Arabic link is pronounced correctly.</b> VoiceOver read <span lang="ar">العربية</span> in an Arabic voice, so the link is marked as Arabic in the code. Many bilingual sites get this wrong.</li>
+    <li><b>The main menu works with a keyboard.</b> I could Tab through the top links and main menu in a logical order.</li>
+    <li><b>Most of the page holds up at 200% zoom.</b> Apart from Finding 4, text and menus stayed readable.</li>
+    <li><b>The app download section gives a choice.</b> Next to the QR code there are App Store, Google Play and AppGallery buttons, so people who cannot scan a code still have a way in.</li>
+    <li><b>There is an accessibility statement and a settings panel.</b> This shows a clear commitment and gives customers a place to start.</li>
+  </ul>
+  <figure>
+    <img src="../assets/case-studies/eand/12-arabic-pass.webp" width="1600" height="812" loading="lazy" alt="The etisalat homepage with the Arabic link focused. The VoiceOver caption panel shows: In list item, العربية.">
+    <figcaption>VoiceOver reads the Arabic link correctly.</figcaption>
+  </figure>
+</section>
+
+<section id="findings" aria-labelledby="h-findings">
+  <h2 id="h-findings">Findings</h2>
+  <p class="intro">Listed from most to least serious, each with who it affects and a suggested fix.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>All findings at a glance</caption>
+      <thead><tr><th scope="col">Issue</th><th scope="col">Severity</th><th scope="col">WCAG</th></tr></thead>
+      <tbody>
+        <tr><td><a href="#f1">1. Images and icons read out file names</a></td><td><span class="sev high">High</span></td><td>1.1.1</td></tr>
+        <tr><td><a href="#f2">2. Homepage slideshow cannot be paused</a></td><td><span class="sev high">High</span></td><td>2.2.2</td></tr>
+        <tr><td><a href="#f3">3. Pop-up window is not announced</a></td><td><span class="sev high">High</span></td><td>2.4.3, 4.1.2</td></tr>
+        <tr><td><a href="#f4">4. Content is cut off at 200% zoom</a></td><td><span class="sev high">High</span></td><td>1.4.4, 1.4.10</td></tr>
+        <tr><td><a href="#f5">5. No "Skip to content" link</a></td><td><span class="sev medium">Medium</span></td><td>2.4.1</td></tr>
+        <tr><td><a href="#f6">6. Keyboard focus is hard to see</a></td><td><span class="sev medium">Medium</span></td><td>1.4.11, 2.4.7</td></tr>
+        <tr><td><a href="#f7">7. Page structure is hard to follow</a></td><td><span class="sev medium">Medium</span></td><td>1.3.1, 2.4.4</td></tr>
+        <tr><td><a href="#f8">8. Some text has low contrast</a></td><td><span class="sev medium">Medium</span></td><td>1.4.3</td></tr>
+        <tr><td><a href="#settings">9. Accessibility settings panel</a></td><td><span class="sev low">Low</span></td><td>Best practice</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="finding" id="f1">
+    <p class="tag"><span>Finding 1</span><span class="sev high">High</span><span><b>WCAG</b> 1.1.1 Non-text Content</span></p>
+    <h3>Images and icons read out file names</h3>
+    <h4>What I found</h4>
+    <p>Many images have no text description (alt text). When an image has none, VoiceOver reads out its file name instead:</p>
+    <ul>
+      <li>The icon next to the Accessibility link reads as "hide-white", in both Chrome and Safari.</li>
+      <li>A banner on the eSIM page reads as "esim-nwt1-en-p4-500x225".</li>
+      <li>The benefit icons on the eSIM page read as names like "smile-dualtone_tcm313-316371".</li>
+      <li>An image with a QR code to download the app reads only as "Esim Images, image". A blind customer would not know there is a code there or what it is for.</li>
+    </ul>
+    <h4>Who it affects</h4>
+    <p>People who are blind or have low vision and use a screen reader. They hear confusing words, and they miss information that sighted customers get from the images.</p>
+    <h4>Why it keeps happening</h4>
+    <p>The same problem shows up on many pages, so it most likely comes from the content system or shared templates. That is good news: it can be fixed once, in one place.</p>
+    <h4>How to fix it</h4>
+    <ul>
+      <li>Hide decorative icons from screen readers with empty alt text.</li>
+      <li>Give images that carry information a short, clear description.</li>
+      <li>Make the alt text field required in the content system for any new image.</li>
+    </ul>
+<pre><code>&lt;!-- Decorative icon: hidden from screen readers --&gt;
+&lt;img src="hide-white.svg" alt=""&gt;
+
+&lt;!-- Image that carries information --&gt;
+&lt;img src="esim-qr.png" alt="QR code to download the etisalat UAE app"&gt;</code></pre>
+    <figure>
+      <img src="../assets/case-studies/eand/04-qr-no-alt.webp" width="1600" height="772" loading="lazy" alt="eSIM page banner showing a phone with a QR code. The VoiceOver caption panel reads: In Esim Images, image, content is empty.">
+      <figcaption>The image with the QR code has no description, so VoiceOver says the content is empty.</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/case-studies/eand/05-icon-filename.webp" width="1600" height="862" loading="lazy" alt="Benefits of switching to eSIM section with three icon cards. The VoiceOver caption panel reads: In smile-dualtone_tcm313-316371, image, content is empty.">
+      <figcaption>The benefit icons on the eSIM page read out long file names.</figcaption>
+    </figure>
+  </div>
+
+  <div class="finding" id="f2">
+    <p class="tag"><span>Finding 2</span><span class="sev high">High</span><span><b>WCAG</b> 2.2.2 Pause, Stop, Hide</span></p>
+    <h3>Homepage slideshow cannot be paused</h3>
+    <h4>What I found</h4>
+    <p>The large slideshow at the top of the homepage changes slides on its own. During testing it moved between the iPhone, Samsung and 1GB data offers while I was still reading. I could not find a pause or stop button.</p>
+    <h4>Who it affects</h4>
+    <p>People who need more time to read, including people with attention related or learning disabilities and people with low vision who zoom in. It is also hard for screen reader users, because the content changes while they are listening.</p>
+    <h4>How to fix it</h4>
+    <ul>
+      <li>Add a clear pause and play button next to the slide dots.</li>
+      <li>Stop the slideshow when someone hovers over it or moves keyboard focus into it.</li>
+      <li>Do not auto play for people who have "reduce motion" turned on in their device settings.</li>
+    </ul>
+<pre><code>&lt;button type="button" aria-label="Pause slideshow"&gt;
+  &lt;svg aria-hidden="true"&gt;&lt;!-- pause icon --&gt;&lt;/svg&gt;
+&lt;/button&gt;</code></pre>
+  </div>
+
+  <div class="finding" id="f3">
+    <p class="tag"><span>Finding 3</span><span class="sev high">High</span><span><b>WCAG</b> 2.4.3 Focus Order, 4.1.2 Name, Role, Value</span></p>
+    <h3>Pop-up window is not announced</h3>
+    <h4>What I found</h4>
+    <p>On the eSIM page, a pop-up opens with details about replacing an eSIM with facial recognition. When it opened, VoiceOver did not announce it. Instead, it said I was "on web content", and I had to find my own way in. A screen reader user might not know the pop-up had appeared.</p>
+    <h4>Who it affects</h4>
+    <p>Screen reader users and keyboard users. They can get lost behind the pop-up or miss important terms, such as the 24 hour activation limit.</p>
+    <h4>How to fix it</h4>
+    <ul>
+      <li>When the pop-up opens, move focus into it, for example onto its heading or close button.</li>
+      <li>Mark it as a dialog so screen readers announce it.</li>
+      <li>Keep focus inside the pop-up until it is closed, and let the Escape key close it.</li>
+      <li>When it closes, return focus to the button that opened it.</li>
+    </ul>
+<pre><code>&lt;div role="dialog" aria-modal="true" aria-labelledby="esim-title"&gt;
+  &lt;h2 id="esim-title"&gt;Now replace your eSIM with Facial Recognition!&lt;/h2&gt;
+  &lt;button type="button" aria-label="Close"&gt;✕&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+    <figure>
+      <img src="../assets/case-studies/eand/06-popup.webp" width="1600" height="621" loading="lazy" alt="The eSIM facial recognition pop-up listing activation terms. The VoiceOver caption panel reads: You are currently on web content. To enter the web area, press Control-Option-Shift-Down Arrow.">
+      <figcaption>VoiceOver says the user is still "on web content" instead of announcing the dialog.</figcaption>
+    </figure>
+  </div>
+
+  <div class="finding" id="f4">
+    <p class="tag"><span>Finding 4</span><span class="sev high">High</span><span><b>WCAG</b> 1.4.4 Resize Text, 1.4.10 Reflow</span></p>
+    <h3>Content is cut off at 200% zoom</h3>
+    <h4>What I found</h4>
+    <p>At 200% zoom, the device slideshow on the homepage broke. The cards were cut off at the left edge, most of the section was empty, and the back arrow was partly off the screen. I could not easily get back to the earlier cards.</p>
+    <h4>Who it affects</h4>
+    <p>People with low vision who enlarge pages to read them. At this zoom level they lose access to products they might want to buy.</p>
+    <h4>How to fix it</h4>
+    <ul>
+      <li>Test the slideshow at 200% and 400% zoom, and at a narrow screen width of 320 pixels.</li>
+      <li>Let cards wrap onto new rows, or scroll inside the section, instead of sliding off screen.</li>
+      <li>Keep the arrow buttons fully on screen at all sizes.</li>
+    </ul>
+    <figure>
+      <img src="../assets/case-studies/eand/07-zoom-200.webp" width="1600" height="862" loading="lazy" alt="The homepage at 200% zoom. Only part of one device card, labelled TVs, is visible at the left edge, the back arrow is half off screen, and the rest of the section is blank.">
+      <figcaption>At 200% zoom the device cards are cut off and most of the section is empty.</figcaption>
+    </figure>
+  </div>
+
+  <div class="finding" id="f5">
+    <p class="tag"><span>Finding 5</span><span class="sev medium">Medium</span><span><b>WCAG</b> 2.4.1 Bypass Blocks</span></p>
+    <h3>No "Skip to content" link</h3>
+    <h4>What I found</h4>
+    <p>When I pressed Tab on the homepage, there was no "Skip to content" link. Keyboard users have to Tab through around 20 header and menu links on every page before reaching the main content.</p>
+    <h4>Who it affects</h4>
+    <p>People who use a keyboard, switch device or other tool instead of a mouse, including many people with physical disabilities. Every extra key press takes time and effort.</p>
+    <h4>How to fix it</h4>
+    <p>Add a link as the very first item on each page. It can stay hidden until it receives keyboard focus. Press Tab at the top of this page to see one.</p>
+<pre><code>&lt;a href="#main" class="skip-link"&gt;Skip to main content&lt;/a&gt;
+...
+&lt;main id="main"&gt;...&lt;/main&gt;</code></pre>
+  </div>
+
+  <div class="finding" id="f6">
+    <p class="tag"><span>Finding 6</span><span class="sev medium">Medium</span><span><b>WCAG</b> 1.4.11 Non-text Contrast, 2.4.7 Focus Visible</span></p>
+    <h3>Keyboard focus is hard to see</h3>
+    <h4>What I found</h4>
+    <p>When tabbing through the page, I could usually tell where I was, but the focus outline is thin and its colour is hard to see on some backgrounds. For example, the thin blue outline around the AppGallery button blends into the dark button.</p>
+    <h4>Who it affects</h4>
+    <p>Keyboard users, especially those with low vision. If they lose track of where they are, they may click the wrong thing or give up.</p>
+    <h4>How to fix it</h4>
+    <p>Use one strong focus style across the whole site, with at least 3:1 contrast against the colours around it. The white ring around the dark outline keeps it visible on both light and dark backgrounds.</p>
+<pre><code>a:focus-visible,
+button:focus-visible {
+  outline: 3px solid #1A1A2E;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #FFFFFF;
+}</code></pre>
+    <figure>
+      <img src="../assets/case-studies/eand/08-focus.webp" width="1600" height="974" loading="lazy" alt="The app download section with App Store, Google Play and AppGallery buttons and a QR code. Keyboard focus is on AppGallery, shown only by a thin blue outline.">
+      <figcaption>The thin blue focus outline on the AppGallery button is hard to see.</figcaption>
+    </figure>
+  </div>
+
+  <div class="finding" id="f7">
+    <p class="tag"><span>Finding 7</span><span class="sev medium">Medium</span><span><b>WCAG</b> 1.3.1 Info and Relationships, 2.4.4 Link Purpose</span></p>
+    <h3>Page structure is hard to follow</h3>
+    <h4>What I found</h4>
+    <p>Screen reader users often move around a page by jumping between headings and sections. The automated check found that:</p>
+    <ul>
+      <li>the page has no main content area marked in the code</li>
+      <li>headings skip levels, so the outline of the page is unclear</li>
+      <li>some list items are not inside a proper list</li>
+      <li>some links have no name, so a screen reader says only "link"</li>
+      <li>some embedded frames have no title</li>
+    </ul>
+    <p>I also found vague link text, such as several "Learn More" links that do not say where they lead.</p>
+    <h4>Who it affects</h4>
+    <p>Screen reader users, who rely on this structure to understand and move around the page quickly.</p>
+    <h4>How to fix it</h4>
+    <ul>
+      <li>Wrap the main content in a <code>&lt;main&gt;</code> element.</li>
+      <li>Use headings in order (h1, then h2, then h3) to match how the page looks.</li>
+      <li>Give every link a clear name, for example "Learn more about eSIM" instead of "Learn More".</li>
+      <li>Add a <code>title</code> to each embedded frame.</li>
+    </ul>
+  </div>
+
+  <div class="finding" id="f8">
+    <p class="tag"><span>Finding 8</span><span class="sev medium">Medium</span><span><b>WCAG</b> 1.4.3 Contrast (Minimum)</span></p>
+    <h3>Some text has low contrast</h3>
+    <h4>What I found</h4>
+    <p>The automated check flagged text without enough contrast against its background. Two examples I noticed:</p>
+    <ul>
+      <li>The small white "Ts &amp; Cs apply" text sits on top of a photo on the eSIM banner, so parts of it are hard to read.</li>
+      <li>The light grey words "collection of" in the devices heading look faint on white. This may be a scrolling effect, so it needs a closer check.</li>
+    </ul>
+    <h4>Who it affects</h4>
+    <p>People with low vision, people with colour vision differences, and anyone using a phone in bright sunlight.</p>
+    <h4>How to fix it</h4>
+    <ul>
+      <li>Give normal text a contrast ratio of at least 4.5:1, and large text at least 3:1.</li>
+      <li>Put a solid or semi solid background behind text that sits on photos.</li>
+      <li>Check colours with a free tool such as the WebAIM Contrast Checker.</li>
+    </ul>
+    <figure>
+      <img src="../assets/case-studies/eand/09-contrast.webp" width="1600" height="384" loading="lazy" alt="The eSIM page banner. Small white text reading Ts and Cs apply sits directly on a light photo of a hand holding a phone.">
+      <figcaption>The small "Ts &amp; Cs apply" text sits directly on the photo.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="automated" aria-labelledby="h-auto">
+  <h2 id="h-auto">Automated check</h2>
+  <p class="intro">Google Lighthouse scored the homepage 66 out of 100 for accessibility. It passed 18 checks and flagged the issues below.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>What Lighthouse flagged</caption>
+      <thead><tr><th scope="col">Area</th><th scope="col">What it flagged</th><th scope="col">Covered in</th></tr></thead>
+      <tbody>
+        <tr><td>Names and labels</td><td>Images without alt text, links without a name, frames without a title</td><td>Findings 1, 7</td></tr>
+        <tr><td>Contrast</td><td>Text and background colours without enough contrast</td><td>Finding 8</td></tr>
+        <tr><td>Structure</td><td>No main landmark, headings out of order, list items outside a list</td><td>Finding 7</td></tr>
+        <tr><td>Code (ARIA)</td><td>Some roles are missing required parent or child elements</td><td>Finding 7</td></tr>
+        <tr><td>Touch targets</td><td>Some buttons and links are too small or too close together</td><td>Not covered</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p>Automated tools usually catch only 30 to 40% of accessibility problems. Lighthouse did not flag the slideshow, the pop-up or the zoom issue, which I found by testing by hand. Both kinds of testing are needed.</p>
+  <figure class="tall">
+    <img src="../assets/case-studies/eand/10-lighthouse.webp" width="900" height="2969" loading="lazy" alt="Lighthouse report showing an accessibility score of 66, with failed checks listed under ARIA, names and labels, contrast, tables and lists, best practices and navigation.">
+    <figcaption>Lighthouse accessibility report for the homepage.</figcaption>
+  </figure>
+</section>
+
+<section id="settings" aria-labelledby="h-settings">
+  <p class="tag"><span>Finding 9</span><span class="sev low">Low</span></p>
+  <h2 id="h-settings">The accessibility settings panel</h2>
+  <p class="intro">The panel lets customers make text larger and choose colour modes such as "Color Blind", "Green Weakness" and "Red Weakness". It is a visible sign of commitment and a good starting point. A few changes would make it more useful.</p>
+  <ul>
+    <li><b>Colour modes change the whole page.</b> Choosing "Red Weakness" turned the page mostly olive and grey. Most people with colour vision differences already use settings on their own device, and a filter like this can make some content harder to read. A stronger long term approach is to make sure the standard design never relies on colour alone.</li>
+    <li><b>Check how the options are announced.</b> Screen reader users need to hear which option is selected, for example "Large text, selected".</li>
+    <li><b>Make the link text clearer.</b> "Learn More" could say "Read our full accessibility statement".</li>
+    <li><b>Small consistency fixes.</b> The panel mixes "Colour" and "Color", and uses capitals for "TEXT SIZE" only.</li>
+    <li><b>Strengthen the accessibility statement.</b> A good statement names the standard the site aims for, the date it was last reviewed, and a clear way to report a problem.</li>
+  </ul>
+  <p>The panel works best as an extra, on top of a site that is accessible by default. Fixing Findings 1 to 8 will help far more customers than the panel can on its own.</p>
+  <figure>
+    <img src="../assets/case-studies/eand/11-settings-panel.webp" width="1600" height="848" loading="lazy" alt="The etisalat accessibility settings panel with text size options Standard and Large, colour options Standard, Color Blind, Green Weakness and Red Weakness, and an accessibility statement. Red Weakness is selected and the page behind has turned olive and grey.">
+    <figcaption>With "Red Weakness" selected, the page behind the panel changes colour.</figcaption>
+  </figure>
+</section>
+
+<section id="plan" aria-labelledby="h-plan">
+  <h2 id="h-plan">Suggested plan</h2>
+  <p class="intro">Start with the fixes that help the most people for the least effort. Several are changes to shared templates, so one fix improves many pages at once.</p>
+  <div class="phases">
+    <div class="phase">
+      <h3>Quick wins</h3>
+      <p class="when">Days</p>
+      <ol>
+        <li>Alt text for images and icons</li>
+        <li>"Skip to content" link</li>
+        <li>One strong focus style</li>
+        <li>Pause button on the slideshow</li>
+      </ol>
+    </div>
+    <div class="phase">
+      <h3>Next steps</h3>
+      <p class="when">Weeks</p>
+      <ol>
+        <li>Rebuild the pop-up</li>
+        <li>Fix the device slideshow at 200% and 400% zoom</li>
+        <li>Headings, landmarks and link names</li>
+        <li>Review text colours</li>
+      </ol>
+    </div>
+    <div class="phase">
+      <h3>Longer term</h3>
+      <p class="when">Ongoing</p>
+      <ol>
+        <li>Make alt text a required field</li>
+        <li>Automated checks before each release</li>
+        <li>User testing with disabled customers, in English and Arabic</li>
+        <li>Review the Arabic site and mobile app</li>
+      </ol>
+    </div>
+  </div>
+  <h3 style="font-size:20px;margin-top:8px">What I would test next</h3>
+  <ul>
+    <li><b>Forms</b>, such as Quick Pay and Recharge: labels, error messages, and whether errors are announced.</li>
+    <li><b>The Arabic site</b>: right to left layout, and whether alt text is also provided in Arabic.</li>
+    <li><b>Mobile</b>: VoiceOver on iPhone and TalkBack on Android.</li>
+    <li><b>Checkout and account pages</b>, where a blocked task means a lost sale or a call to customer support.</li>
+  </ul>
+</section>
+
+<section id="reflection" aria-labelledby="h-reflection">
+  <h2 id="h-reflection">What I learned</h2>
+  <p>This review showed me how different a familiar website feels when you cannot see the screen or use a mouse. The most useful lesson was that one small template problem, like missing alt text, can repeat across a whole site. Finding the root cause matters more than listing every instance.</p>
+  <p>I also learned that automated tools and hands-on testing find different things. Lighthouse caught structure and contrast issues quickly, but only manual testing revealed the slideshow, the pop-up and the zoom problems.</p>
+  <p>I would love to help make digital services in the UAE work for everyone. If you work on accessibility or digital products at etisalat by e&amp;, or anywhere else, I would be glad to talk about this review.</p>
+  <p class="fine">This is an independent review. I am not affiliated with etisalat by e&amp;.</p>
+  <div class="more"><a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="../index.html#audits">Back to accessibility audits</a></div>
+</section>
+
+    </article>
+  </div>
+
+</div>
+<section class="dark contact" id="contact" aria-labelledby="h-contact" style="margin-top:clamp(80px,10vw,140px)">
+  <div class="wrap">
+    <h2 id="h-contact">Let's make something together.</h2>
+    <div class="contact-row">
+      <span class="mail-wrap"><a class="mail ul" href="mailto:keya.shah.26@ucl.ac.uk">keya.shah.26@ucl.ac.uk</a><button class="copy" type="button" data-copy="keya.shah.26@ucl.ac.uk" aria-label="Copy email address" title="Copy email address"><svg class="ok" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><svg class="cp" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></span>
+      <div class="icons">
+        
+        <a class="ib" href="https://www.linkedin.com/in/keya-t-shah/" target="_blank" rel="noopener" aria-label="LinkedIn (opens in new tab)" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.83-2 3.77-2 4.03 0 4.78 2.55 4.78 5.86v5.54h-4v-4.9c0-1.17-.02-2.68-1.63-2.68-1.64 0-1.89 1.28-1.89 2.6v4.98h-4z"/></svg></a>
+        <a class="ib" href="https://github.com/keys19" target="_blank" rel="noopener" aria-label="GitHub (opens in new tab)" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2.2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2.2z"/></svg></a>
+        <a class="ib" href="../assets/Keya-Shah-CV.pdf" target="_blank" rel="noopener" aria-label="CV (PDF, opens in new tab)" title="CV"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></g></svg></a>
+      </div>
+    </div>
+    <div class="foot"><span>© 2026 Keya Shah, London</span><a href="#main">Back to top ↑</a></div>
+  </div>
+</section>
+</main>
+
+<script>
+(function(){
+  var root=document.documentElement,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+  // theme toggle, same as the homepage
+  var tb=document.getElementById('theme');
+  function setTheme(t){root.dataset.theme=t;tb.setAttribute('aria-pressed',t==='dark');try{localStorage.setItem('theme',t)}catch(e){}}
+  setTheme(root.dataset.theme||'light');
+  tb.onclick=function(){var next=root.dataset.theme==='dark'?'light':'dark';
+    if(reduce||!document.startViewTransition){setTheme(next);return}
+    var r=tb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,end=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    var vt=document.startViewTransition(function(){setTheme(next)});
+    vt.ready.then(function(){root.animate({clipPath:['circle(0px at '+x+'px '+y+'px)','circle('+end+'px at '+x+'px '+y+'px)']},{duration:700,easing:'cubic-bezier(.65,0,.35,1)',pseudoElement:'::view-transition-new(root)'})}).catch(function(){})};
+  // mobile menu
+  var mbtn=document.getElementById('menuBtn'),links=document.getElementById('links'),nav=document.getElementById('nav'),mbt=mbtn.querySelector('.mb-t');
+  links.querySelectorAll('li').forEach(function(li,i){li.style.setProperty('--i',i)});
+  mbtn.onclick=function(){var o=mbtn.getAttribute('aria-expanded')==='true';mbtn.setAttribute('aria-expanded',!o);links.classList.toggle('open',!o);nav.classList.toggle('menu-open',!o);nav.classList.remove('hide');mbt.textContent=o?'Menu':'Close';if(!o)links.querySelector('a').focus()};
+  document.addEventListener('click',function(e){if(links.classList.contains('open')&&!nav.contains(e.target))mbtn.click()});
+  addEventListener('keydown',function(e){if(e.key==='Escape'&&links.classList.contains('open')){mbtn.click();mbtn.focus()}});
+  // nav pill sits on Work, follows hover
+  var ind=document.getElementById('navInd'),cur=links.querySelector('[aria-current="true"]');
+  function place(el){if(!el){ind.style.opacity=0;return}ind.style.width=el.offsetWidth+'px';ind.style.height=el.offsetHeight+'px';ind.style.transform='translate('+el.offsetLeft+'px,'+el.offsetTop+'px)';ind.style.opacity=1;if(!ind.classList.contains('ready'))requestAnimationFrame(function(){requestAnimationFrame(function(){ind.classList.add('ready')})})}
+  if(fine){[].forEach.call(links.querySelectorAll('a'),function(a){a.addEventListener('pointerenter',function(){place(a)})});links.addEventListener('pointerleave',function(){place(cur)})}
+  addEventListener('resize',function(){place(cur)});
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){place(cur)});place(cur);
+  // reading progress, nav hides on scroll down
+  var prog=document.getElementById('prog'),lastY=scrollY,ticking=false;
+  function frame(){ticking=false;var y=scrollY,max=root.scrollHeight-innerHeight;prog.style.setProperty('--p',max>0?(y/max).toFixed(4):0);
+    nav.classList.toggle('scrolled',y>24);var focusIn=nav.contains(document.activeElement),open=links.classList.contains('open');
+    if(!reduce&&!open&&!focusIn&&y>lastY+4&&y>240)nav.classList.add('hide');else if(y<lastY-4||y<240||focusIn)nav.classList.remove('hide');lastY=y}
+  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame)}},{passive:true});frame();
+  // copy email
+  [].forEach.call(document.querySelectorAll('[data-copy]'),function(b){b.onclick=function(){if(!navigator.clipboard)return;navigator.clipboard.writeText(b.dataset.copy).then(function(){b.classList.add('done');clearTimeout(b.t);b.t=setTimeout(function(){b.classList.remove('done')},1800)})}});
+  // contents list follows the section you are reading
+  var side=[].slice.call(document.querySelectorAll('.side a')),map={};
+  side.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+  if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){side.forEach(function(a){a.removeAttribute('aria-current')});var a=map[e.target.id];if(a)a.setAttribute('aria-current','location')}})},{rootMargin:'-30% 0px -60% 0px'});
+    Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)})}
+  addEventListener('scroll',function(){if(innerHeight+scrollY>=root.scrollHeight-document.getElementById('contact').offsetHeight-40){side.forEach(function(a){a.removeAttribute('aria-current')});side[side.length-1].setAttribute('aria-current','location')}},{passive:true});
+})();
+</script>
+</body>
+</html>
